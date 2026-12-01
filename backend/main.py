@@ -59,6 +59,8 @@ def create_server_connection():
         port=DB_PORT,
         user=DB_USER,
         password=DB_PASSWORD,
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
     )
 
 
@@ -68,6 +70,8 @@ def create_database_connection():
         user=DB_USER,
         password=DB_PASSWORD,
         database=DB_NAME,
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
     )
 
 
