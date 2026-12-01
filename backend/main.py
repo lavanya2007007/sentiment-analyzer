@@ -28,6 +28,7 @@ DB_PORT = int(os.getenv("DB_PORT", "3306"))
 DB_USER = os.getenv("DB_USER", "root")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "1234")
 DB_NAME = os.getenv("DB_NAME", "sentiment_analysis")
+DB_SSL = os.getenv("DB_SSL", "false").lower() == "true"
 
 POSITIVE_WORDS = {
     "good", "great", "excellent", "amazing", "helpful", "useful", "nice",
@@ -59,8 +60,8 @@ def create_server_connection():
         port=DB_PORT,
         user=DB_USER,
         password=DB_PASSWORD,
-        ssl_verify_cert=True,
-        ssl_verify_identity=True,
+        ssl_verify_cert=DB_SSL,
+        ssl_verify_identity=DB_SSL,
     )
 
 
