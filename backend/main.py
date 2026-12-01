@@ -1,4 +1,5 @@
 from collections import Counter
+import os
 import csv
 import io
 import re
@@ -22,10 +23,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-DB_HOST = "localhost"
-DB_USER = "root"
-DB_PASSWORD = "1234"
-DB_NAME = "sentiment_analysis"
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = int(os.getenv("DB_PORT", "3306"))
+DB_USER = os.getenv("DB_USER", "root")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "1234")
+DB_NAME = os.getenv("DB_NAME", "sentiment_analysis")
 
 POSITIVE_WORDS = {
     "good", "great", "excellent", "amazing", "helpful", "useful", "nice",
@@ -54,6 +56,7 @@ STOP_WORDS = {
 def create_server_connection():
     return mysql.connector.connect(
         host=DB_HOST,
+        port=DB_PORT,
         user=DB_USER,
         password=DB_PASSWORD,
     )
@@ -70,13 +73,7 @@ def create_database_connection():
 
 def initialize_database():
     try:
-        server_connection = create_server_connection()
-        server_cursor = server_connection.cursor()
-        server_cursor.execute(f"CREATE DATABASE IF NOT EXISTS {DB_NAME}")
-        server_connection.commit()
-        server_cursor.close()
-        server_connection.close()
-
+        # The selected MySQL database must already exist on the database provider.
         db_connection = create_database_connection()
         db_cursor = db_connection.cursor()
         db_cursor.execute(
@@ -93,7 +90,6 @@ def initialize_database():
         db_connection.close()
     except Error as error:
         print("Database initialization failed:", error)
-
 
 initialize_database()
 
