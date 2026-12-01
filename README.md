@@ -1,3 +1,8 @@
+---
+sdk: docker
+app_port: 7860
+---
+
 # 🚀 AI-Powered Public Service Feedback Sentiment Analyzer
 
 An AI-powered web application that analyzes public service feedback using Natural Language Processing (NLP). The system automatically detects language, analyzes sentiment, extracts keywords, generates summaries, detects spam and duplicate comments, and presents insights through an interactive dashboard.
