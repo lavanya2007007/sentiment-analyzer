@@ -60,6 +60,7 @@ def create_server_connection():
         port=DB_PORT,
         user=DB_USER,
         password=DB_PASSWORD,
+        ssl_ca=os.getenv("DB_SSL_CA", "/etc/ssl/certs/ca-certificates.crt") if DB_SSL else None,
         ssl_verify_cert=DB_SSL,
         ssl_verify_identity=DB_SSL,
     )
